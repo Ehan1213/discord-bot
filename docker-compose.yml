@@ -1,0 +1,16 @@
+services:
+  discord-bot:
+    image: python:3.11-slim
+    container_name: discord-bot
+    working_dir: /app
+    volumes:
+      - ./bot.py:/app/bot.py
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      DISCORD_TOKEN: #moved to env for demo 
+      ALLOWED_CHANNEL: 1483158665694285979
+      SHUTDOWN_MINUTES: 30
+      CHECK_INTERVAL: 600
+    command: >
+      sh -c "pip install discord.py docker -q && python bot.py"
+    restart: unless-stopped
